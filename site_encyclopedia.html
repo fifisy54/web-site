@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Энциклопедия сельскохозяйственных животных</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f8fdf8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Сетка животных */
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Карточки животных */
+        .animal-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            border-color: #4caf50;
+        }
+
+        .animal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .animal-icon {
+            font-size: 3rem;
+            margin-right: 1rem;
+        }
+
+        .animal-pic {
+            max-width: 90%;
+            max-height: 180px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .animal-card h3 {
+            color: #2e7d32;
+            font-size: 1.6rem;
+            margin: 0;
+        }
+
+        .animal-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .animal-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .info-value {
+            color: #2e7d32;
+            font-weight: 500;
+        }
+
+        .characteristics {
+            background: #f1f8e9;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            flex: 1;
+        }
+
+        .characteristics h4 {
+            color: #2e7d32;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .characteristics p {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Кнопка подробнее */
+        .details-link {
+            display: block;
+            background: #4caf50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #4caf50;
+            margin-top: auto;
+        }
+
+        .details-link:hover {
+            background: transparent;
+            color: #4caf50;
+        }
+
+        /* Подвал */
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #a5d6a7;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .animals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-links {
+                margin-top: 1rem;
+            }
+
+            .footer-links a {
+                margin: 0 0.75rem;
+            }
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animal-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Стили для шапки */
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Стили для навигации */
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-brand h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border: 2px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+            text-align: center;
+            margin-top: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Адаптивность для навигации */
+        @media (max-width: 1024px) {
+            .nav-brand h1 {
+                font-size: 1.6rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .nav-brand h1 {
+                font-size: 1.4rem;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 0.5rem;
+            }
+
+            .nav-links a {
+                padding: 5px 10px;
+                font-size: 0.85rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+                margin-top: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 1rem 0;
+            }
+
+            .nav-brand h1 {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .nav-links a {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="main-nav">
+                <div class="nav-brand">
+                    <h1>🐮 Энциклопедия сельскохозяйственных животных</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="javascript:void(0)" onclick="scrollToTop()">Главная</a></li>
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                    <li><a href="#help">Помощь</a></li>
+                </ul>
+            </nav>
+
+            <script>
+                function scrollToTop() {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+
+                // Клик по заголовку скроллит наверх
+                document.querySelector('.nav-brand').addEventListener('click', function() {
+                    scrollToTop();
+                });
+</script>
+        </div>
+    </header>
+
+<section id="home">
+    <div class="container">
+        <div class="animals-grid">
+            <!-- Корова -->
+            <a href="cow.html" class="animal-card">
+                <div class="animal-header">
+                    <div class="animal-icon">🐄</div>
+                    <h3>Корова</h3>
+                </div>
+                <div class="animal-image">
+                    <img src="images/cow.png" alt="Корова" class="animal-pic">
+                </div>
+                <div class="animal-info">
+                    <div class="info-item">
+                        <span class="info-label">Назначение:</span>
+                        <span class="info-value">Молочное, мясное</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Продолжительность жизни:</span>
+                        <span class="info-value">15-20 лет</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Вес:</span>
+                        <span class="info-value">400-600 кг</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Удойность:</span>
+                        <span class="info-value">15-25 л/день</span>
+                    </div>
+                </div>
+                <div class="characteristics">
+                    <h4>Основные преимущества</h4>
+                    <p>Высокая молочная продуктивность, универсальность использования, хорошая адаптивность к различным условиям содержания.</p>
+                </div>
+                <div class="details-link">Подробнее о содержании →</div>
+            </a>
+
+            <!-- Курица -->
+            <a href="chicken.html" class="animal-card">
+                <div class="animal-header">
+                    <div class="animal-icon">🐔</div>
+                    <h3>Курица</h3>
+                </div>
+                <div class="animal-image">
+                    <img src="images/chicken.png" alt="Курица" class="animal-pic">
+                </div>
+                <div class="animal-info">
+                    <div class="info-item">
+                        <span class="info-label">Назначение:</span>
+                        <span class="info-value">Яичное, мясное</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Продолжительность жизни:</span>
+                        <span class="info-value">5-8 лет</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Вес:</span>
+                        <span class="info-value">1.5-3 кг</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Яйценоскость:</span>
+                        <span class="info-value">250-300 яиц/год</span>
+                    </div>
+                </div>
+                <div class="characteristics">
+                    <h4>Основные преимущества</h4>
+                    <p>Неприхотливость в содержании, быстрая окупаемость, возможность клеточного и напольного содержания.</p>
+                </div>
+                <div class="details-link">Подробнее о содержании →</div>
+            </a>
+
+            <!-- Свинья -->
+            <a href="pig.html" class="animal-card">
+                <div class="animal-header">
+                    <div class="animal-icon">🐷</div>
+                    <h3>Свинья</h3>
+                </div>
+                <div class="animal-image">
+                    <img src="images/pig.png" alt="Свинья" class="animal-pic">
+                </div>
+                <div class="animal-info">
+                    <div class="info-item">
+                        <span class="info-label">Назначение:</span>
+                        <span class="info-value">Мясное, сальное</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Продолжительность жизни:</span>
+                        <span class="info-value">10-15 лет</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Вес:</span>
+                        <span class="info-value">150-300 кг</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Откорм до убоя:</span>
+                        <span class="info-value">6-8 месяцев</span>
+                    </div>
+                </div>
+                <div class="characteristics">
+                    <h4>Основные преимущества</h4>
+                    <p>Быстрый рост, высокий убойный выход, всеядность, эффективная конверсия корма.</p>
+                </div>
+                <div class="details-link">Подробнее о содержании →</div>
+            </a>
+
+            <!-- Овца -->
+            <a href="sheep.html" class="animal-card">
+                <div class="animal-header">
+                    <div class="animal-icon">🐑</div>
+                    <h3>Овца</h3>
+                </div>
+                <div class="animal-image">
+                    <img src="images/sheep.png" alt="Овца" class="animal-pic">
+                </div>
+                <div class="animal-info">
+                    <div class="info-item">
+                        <span class="info-label">Назначение:</span>
+                        <span class="info-value">Шерстяное, мясное</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Продолжительность жизни:</span>
+                        <span class="info-value">10-12 лет</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Вес:</span>
+                        <span class="info-value">45-100 кг</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Настриг шерсти:</span>
+                        <span class="info-value">3-5 кг/год</span>
+                    </div>
+                </div>
+                <div class="characteristics">
+                    <h4>Основные преимущества</h4>
+                    <p>Стадный инстинкт, неприхотливость к кормам, multiple продуктивность (шерсть, мясо, молоко).</p>
+                </div>
+                <div class="details-link">Подробнее о содержании →</div>
+            </a>
+
+            <!-- Коза -->
+            <a href="goat.html" class="animal-card">
+                <div class="animal-header">
+                    <div class="animal-icon">🐐</div>
+                    <h3>Коза</h3>
+                </div>
+                <div class="animal-image">
+                    <img src="images/goat.png" alt="Коза" class="animal-pic">
+                </div>
+                <div class="animal-info">
+                    <div class="info-item">
+                        <span class="info-label">Назначение:</span>
+                        <span class="info-value">Молочное, мясное</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Продолжительность жизни:</span>
+                        <span class="info-value">12-15 лет</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Вес:</span>
+                        <span class="info-value">45-60 кг</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Удойность:</span>
+                        <span class="info-value">2-4 л/день</span>
+                    </div>
+                </div>
+                <div class="characteristics">
+                    <h4>Основные преимущества</h4>
+                    <p>Целебные свойства молока, неприхотливость в еде, хорошая адаптация к различным климатическим условиям.</p>
+                </div>
+                <div class="details-link">Подробнее о содержании →</div>
+            </a>
+
+            <!-- Лошадь -->
+            <a href="horse.html" class="animal-card">
+                <div class="animal-header">
+                    <div class="animal-icon">🐴</div>
+                    <h3>Лошадь</h3>
+                </div>
+                <div class="animal-image">
+                    <img src="images/horse.png" alt="Лошадь" class="animal-pic">
+                </div>
+                <div class="animal-info">
+                    <div class="info-item">
+                        <span class="info-label">Назначение:</span>
+                        <span class="info-value">Рабочее, спортивное</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Продолжительность жизни:</span>
+                        <span class="info-value">25-30 лет</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Вес:</span>
+                        <span class="info-value">400-600 кг</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Рабочий возраст:</span>
+                        <span class="info-value">3-20 лет</span>
+                    </div>
+                </div>
+                <div class="characteristics">
+                    <h4>Основные преимущества</h4>
+                    <p>Универсальность использования, выносливость, возможность использования в различных отраслях сельского хозяйства.</p>
+                </div>
+                <div class="details-link">Подробнее о содержании →</div>
+            </a>
+        </div>
+    </div>
+</section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>Энциклопедия сельскохозяйственных животных.</p>
+                <div class="footer-links">
+                    <a href="#">О проекте</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Помощь</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.animal-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Дополнительная анимация при клике
+        document.querySelectorAll('.animal-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Анимация перехода
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+<!-- О проекте -->
+<section id="about" class="info-section" style="margin: 4rem 0; padding: 3rem; background: #f1f8e9; border-radius: 15px;">
+    <div class="container">
+        <h2 style="color: #2e7d32; text-align: center; margin-bottom: 2rem;">О проекте</h2>
+        <p style="text-align: center; font-size: 1.1rem; line-height: 1.8;">
+            Энциклопедия сельскохозяйственных животных создана для фермеров, животноводов
+            и всех, кто интересуется разведением домашних животных. Мы предоставляем
+            актуальную и проверенную информацию по содержанию, кормлению и уходу за животными.
+        </p>
+    </div>
+</section>
+
+<!-- Контакты -->
+<section id="contacts" class="info-section" style="margin: 4rem 0; padding: 3rem; background: #e8f5e9; border-radius: 15px;">
+    <div class="container">
+        <h2 style="color: #2e7d32; text-align: center; margin-bottom: 2rem;">Контакты</h2>
+        <div style="text-align: center; font-size: 1.1rem;">
+            <p>📧 Email: info@farm-encyclopedia.ru</p>
+            <p>📞 Телефон: +7 (999) 123-45-67</p>
+            <p>📍 Адрес: г. Москва, Лиственничная аллея, 4А</p>
+        </div>
+    </div>
+</section>
+
+<!-- Помощь -->
+<section id="help" class="info-section" style="margin: 4rem 0; padding: 3rem; background: #f1f8e9; border-radius: 15px;">
+    <div class="container">
+        <h2 style="color: #2e7d32; text-align: center; margin-bottom: 2rem;">Помощь</h2>
+        <p style="text-align: center; font-size: 1.1rem;">
+            Нужна помощь или есть вопросы? Свяжитесь с нами по указанным контактам,
+            и наши специалисты помогут вам с любыми вопросами по животноводству.
+        </p>
+    </div>
+</section>
+    <script>
+        // Исправление кнопки "Главная" на главной странице
+        document.addEventListener('DOMContentLoaded', function() {
+            const homeButton = document.querySelector('a[href="#"]');
+            if (homeButton) {
+                homeButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коза - Энциклопедия сельскохозяйственных животных</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f8fdf8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            background: #4caf50;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .back-button:hover {
+            background: #2e7d32;
+            transform: translateX(-5px);
+        }
+
+        .animal-detail {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+
+        .animal-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .animal-title {
+            font-size: 3.5rem;
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        .animal-subtitle {
+            font-size: 1.4rem;
+            color: #666;
+        }
+
+        .animal-image-large {
+            font-size: 8rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-section {
+            background: #f1f8e9;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #4caf50;
+        }
+
+        .info-section h3 {
+            color: #2e7d32;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .breeds-section {
+            background: #e8f5e9;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .breed-card {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+        /* Ультра-компактная шапка */
+        .header {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .compact-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .compact-nav h1 {
+            font-size: 1.4rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .compact-links {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .compact-links a {
+            color: white;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        .compact-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Для мобильных */
+        @media (max-width: 768px) {
+            .compact-nav h1 {
+                font-size: 1.2rem;
+            }
+
+            .compact-links {
+                gap: 0.5rem;
+            }
+
+            .compact-links a {
+                padding: 4px 8px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="compact-nav">
+                <div class="nav-brand">
+                    <h1>🐐 Энциклопедия животных</h1>
+                </div>
+                <ul class="compact-links">
+                    <li><a href="site_encyclopedia.html">Главная</a></li>
+                    <li><a href="site_encyclopedia.html#contacts">Контакты</a></li>
+                    <li><a href="site_encyclopedia.html#help">Помощь</a></li>
+                    <li><a href="site_encyclopedia.html#about">О проекте</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <a href="site_encyclopedia.html" class="back-button">← Назад к списку животных</a>
+        
+        <div class="animal-detail">
+            <div class="animal-header">
+                <h1 class="animal-title">🐐 Коза</h1>
+                <p class="animal-subtitle">Универсальное животное с целебным молоком</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-section">
+                    <h3>📊 Основные характеристики</h3>
+                    <p><strong>Продолжительность жизни:</strong> 12-15 лет</p>
+                    <p><strong>Вес взрослой особи:</strong> 45-60 кг</p>
+                    <p><strong>Направление:</strong> Молочное, мясное, пуховое</p>
+                    <p><strong>Срок беременности:</strong> 5 месяцев</p>
+                    <p><strong>Половая зрелость:</strong> 6-8 месяцев</p>
+                </div>
+
+                <div class="info-section">
+                    <h3>🥛 Продуктивность</h3>
+                    <p><strong>Удойность:</strong> 2-4 литра в день</p>
+                    <p><strong>Период лактации:</strong> 8-10 месяцев</p>
+                    <p><strong>Жирность молока:</strong> 4-6%</p>
+                    <p><strong>Выход мяса:</strong> 40-50% от живого веса</p>
+                    <p><strong>Надой за лактацию:</strong> 600-1000 литров</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>🏠 Условия содержания</h3>
+                <p>Козы требуют чистого, сухого и хорошо проветриваемого помещения. Обязателен регулярный выгул. Оптимальная температура: +10°C до +20°C. Козы плохо переносят сырость.</p>
+                <p><strong>Требования к козлятнику:</strong></p>
+                <ul>
+                    <li>Площадь на 1 животное: 2-4 м²</li>
+                    <li>Сухая подстилка из соломы или опилок</li>
+                    <li>Индивидуальные стойла для дойных коз</li>
+                    <li>Хорошая вентиляция без сквозняков</li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3>🍽️ Рацион питания</h3>
+                <p><strong>Основной рацион:</strong> сено, веточный корм, концентраты, овощи</p>
+                <p><strong>Летний рацион:</strong> свежая трава, листья деревьев</p>
+                <p><strong>Обязательные добавки:</strong> соль-лизунец, мел, минеральные премиксы</p>
+                <p><strong>Суточная норма воды:</strong> 8-12 литров</p>
+                
+                <p><strong>Пример суточного рациона дойной козы:</strong></p>
+                <ul>
+                    <li>Сено луговое: 2-3 кг</li>
+                    <li>Веточный корм: 1-2 кг</li>
+                    <li>Комбикорм: 0.5-1 кг</li>
+                    <li>Овощи (морковь, свекла): 1-2 кг</li>
+                    <li>Минеральные добавки: 20-30 г</li>
+                </ul>
+            </div>
+
+            <div class="breeds-section">
+                <h3>🏆 Популярные породы</h3>
+                
+                <div class="breed-card">
+                    <h4>Зааненская</h4>
+                    <p><strong>Направление:</strong> Молочное</p>
+                    <p><strong>Удойность:</strong> 3-6 л/день</p>
+                    <p><strong>Особенности:</strong> Самая продуктивная молочная порода</p>
+                </div>
+
+                <div class="breed-card">
+                    <h4>Нубийская</h4>
+                    <p><strong>Направление:</strong> Молочное</p>
+                    <p><strong>Жирность молока:</strong> 5-8%</p>
+                    <p><strong>Особенности:</strong> Высокая жирность молока, отличные вкусовые качества</p>
+                </div>
+
+                <div class="breed-card">
+                    <h4>Бурская</h4>
+                    <p><strong>Направление:</strong> Мясное</p>
+                    <p><strong>Вес:</strong> 90-120 кг</p>
+                    <p><strong>Особенности:</strong> Высокая мясная продуктивность</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>💊 Здоровье и уход</h3>
+                <p><strong>Регулярные процедуры:</strong> вакцинация, дегельминтизация, обрезка копыт</p>
+                <p><strong>Распространенные болезни:</strong> мастит, бруцеллез, копытная гниль</p>
+                <p><strong>Профилактика:</strong> чистота в козлятнике, сбалансированное питание, регулярный выгул</p>
+                
+                <p><strong>Важные моменты:</strong></p>
+                <ul>
+                    <li>Регулярный уход за копытами</li>
+                    <li>Контроль качества молока</li>
+                    <li>Профилактика мастита</li>
+                    <li>Защита от паразитов</li>
+                </ul>
+            </div>
+
+            <div class="info-section">
+                <h3>💡 Советы для начинающих</h3>
+                <p>1. Начинайте с 2-3 животных для приобретения опыта</p>
+                <p>2. Обеспечьте разнообразный рацион питания</p>
+                <p>3. Содержите козлятник в чистоте и сухости</p>
+                <p>4. Регулярно проводите ветеринарные осмотры</p>
+                <p>5. Обеспечьте регулярный выгул и движение</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Энциклопедия сельскохозяйственных животных | Коза</p>
+        </div>
+    </footer>
+<!-- Дополнительные разделы -->
+<section id="about" class="info-section" style="margin: 4rem 0; padding: 3rem; background: #f1f8e9; border-radius: 15px;">
+    <div class="container">
+        <h2 style="color: #2e7d32; text-align: center; margin-bottom: 2rem;">О проекте</h2>
+        <p style="text-align: center; font-size: 1.1rem; line-height: 1.8;">
+            Энциклопедия сельскохозяйственных животных создана для фермеров, животноводов
+            и всех, кто интересуется разведением домашних животных. Мы предоставляем
+            актуальную и проверенную информацию по содержанию, кормлению и уходу за животными.
+        </p>
+    </div>
+</section>
+
+<section id="contacts" class="info-section" style="margin: 4rem 0; padding: 3rem; background: #e8f5e9; border-radius: 15px;">
+    <div class="container">
+        <h2 style="color: #2e7d32; text-align: center; margin-bottom: 2rem;">Контакты</h2>
+        <div style="text-align: center; font-size: 1.1rem;">
+            <p>📧 Email: info@farm-encyclopedia.ru</p>
+            <p>📞 Телефон: +7 (999) 123-45-67</p>
+            <p>📍 Адрес: г. Москва, Лиственничная аллея, 4А</p>
+        </div>
+    </div>
+</section>
+
+<section id="help" class="info-section" style="margin: 4rem 0; padding: 3rem; background: #f1f8e9; border-radius: 15px;">
+    <div class="container">
+        <h2 style="color: #2e7d32; text-align: center; margin-bottom: 2rem;">Помощь</h2>
+        <p style="text-align: center; font-size: 1.1rem;">
+            Нужна помощь или есть вопросы? Свяжитесь с нами по указанным контактам,
+            и наши специалисты помогут вам с любыми вопросами по животноводству.
+        </p>
+    </div>
+</section>
+</body>
+</html>
